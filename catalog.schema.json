@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UserID10T Games catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "publisher", "launcher", "games"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "publisher": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "githubOwner"],
+      "properties": {
+        "name": { "const": "UserID10T Games" },
+        "githubOwner": { "const": "UserID10T" }
+      }
+    },
+    "launcher": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "manifestAsset"],
+      "properties": {
+        "repository": { "const": "UserID10T/UserID10T-Launcher" },
+        "manifestAsset": { "const": "release.json" }
+      }
+    },
+    "games": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "description", "repository", "manifestAsset"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+          "repository": { "type": "string", "pattern": "^UserID10T/[A-Za-z0-9][A-Za-z0-9_.-]*-Releases$" },
+          "manifestAsset": { "const": "release.json" },
+          "artworkUrl": { "type": "string", "pattern": "^https://github\\.com/UserID10T/" },
+          "previewUrl": { "type": "string", "pattern": "^https://github\\.com/UserID10T/" }
+        }
+      }
+    }
+  }
+}
