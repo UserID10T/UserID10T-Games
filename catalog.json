@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "publisher": {
+    "name": "UserID10T Games",
+    "githubOwner": "UserID10T"
+  },
+  "launcher": {
+    "repository": "UserID10T/UserID10T-Launcher",
+    "manifestAsset": "release.json"
+  },
+  "games": []
+}
